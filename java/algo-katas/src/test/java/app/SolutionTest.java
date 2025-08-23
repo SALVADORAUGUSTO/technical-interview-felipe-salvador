@@ -1,21 +1,16 @@
 package app;
 
-
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-
 public class SolutionTest {
-    @Test
-    void twoSum_basic() {
-        var sol = new Solution();
-        assertArrayEquals(new int[]{0,1}, sol.twoSum(new int[]{2,7,11,15}, 9));
-    }
-
 
     @Test
-    void twoSum_noAnswer() {
+    void lookAndSay_basic() {
         var sol = new Solution();
-        assertArrayEquals(new int[]{}, sol.twoSum(new int[]{1,2,3}, 7));
+        assertEquals("1", sol.lookAndSay(1));
+        assertEquals("11", sol.lookAndSay(2));
+        assertEquals("21", sol.lookAndSay(3));
+        assertEquals("111221", sol.lookAndSay(5));
     }
 }

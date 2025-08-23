@@ -1,24 +1,30 @@
 package app;
 
 
-import java.util.*;
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.stream.IntStream;
 
 
 public class Solution {
-    // Example kata: Two Sum – return indices of the two numbers that add up to target
-    public int[] twoSum(int[] nums, int target) {
-        Map<Integer, Integer> seen = new HashMap<>();
-        for (int i = 0; i < nums.length; i++) {
-            int need = target - nums[i];
-            if (seen.containsKey(need)) return new int[] { seen.get(need), i };
-            seen.put(nums[i], i);
-        }
-        return new int[]{}; // not found
-    }
 
+    public String lookAndSay(int input) {
+        AtomicReference<String> last = new AtomicReference<>("1");
+        IntStream.range(1, input).forEach(i -> {
+            String actual = last.get();
+            StringBuilder next = new StringBuilder();
+            int count = 1;
+            for (int index = 1; index <= actual.length(); index++) {
+                if (index < actual.length() &&
+                        actual.charAt(index) == actual.charAt(index - 1)) {
+                    count++;
+                } else {
+                    next.append(count).append(actual.charAt(index-1));
+                    count = 1;
+                }
+            }
+            last.set(next.toString());
+        });
 
-    public static void main(String[] args) {
-        var sol = new Solution();
-        System.out.println(Arrays.toString(sol.twoSum(new int[]{2,7,11,15}, 9)));
+        return last.get();
     }
 }
